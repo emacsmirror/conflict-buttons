@@ -51,20 +51,21 @@ incoming version
 (conflict-buttons-global-mode 1)
 ```
 
-### Using `use-package`
+### Using `use-package` (Emacs 29+)
 
 ```elisp
 (use-package conflict-buttons
-  :load-path "path/to/conflict-buttons"
+  :ensure t
+  :vc (:url "https://git.andros.dev/andros/conflict-buttons.el")
   :config
   (conflict-buttons-global-mode 1))
 ```
 
-### Using straight.el
+Or from a local path:
 
 ```elisp
 (use-package conflict-buttons
-  :straight (:host github :repo "tanrax/conflict-buttons.el")
+  :load-path "~/path/to/conflict-buttons"
   :config
   (conflict-buttons-global-mode 1))
 ```

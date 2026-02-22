@@ -16,22 +16,19 @@
 (conflict-buttons-global-mode 1)
 
 ;;; ============================================================
-;;; Use-package Setup
+;;; Use-package Setup (Emacs 29+)
 ;;; ============================================================
 
-;; For users of use-package
+;; Install from remote git repository
 (use-package conflict-buttons
-  :load-path "~/.emacs.d/lisp/conflict-buttons"
+  :ensure t
+  :vc (:url "https://git.andros.dev/andros/conflict-buttons.el")
   :config
   (conflict-buttons-global-mode 1))
 
-;;; ============================================================
-;;; Straight.el Setup
-;;; ============================================================
-
-;; For users of straight.el
+;; Or from local path
 (use-package conflict-buttons
-  :straight (:host github :repo "tanrax/conflict-buttons.el")
+  :load-path "~/.emacs.d/lisp/conflict-buttons"
   :config
   (conflict-buttons-global-mode 1))
 
