@@ -1,0 +1,25 @@
+# Emacs
+*~
+\#*\#
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Emacs package development
+.cask/
+dist/
+*.tar
+*.tar.gz
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# User instructions (never commit this)
+CLAUDE.md
