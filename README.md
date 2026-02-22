@@ -9,6 +9,8 @@ Clickable inline buttons for merge conflict resolution in Emacs, inspired by VS 
 
 When editing files with git merge conflicts, `conflict-buttons` displays clickable buttons directly above conflict markers, allowing you to resolve conflicts with a single click instead of remembering keyboard shortcuts.
 
+![conflict-buttons in action](screenshot.png)
+
 ### Before (smerge-mode only)
 ```
 <<<<<<< HEAD
