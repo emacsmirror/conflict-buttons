@@ -65,6 +65,9 @@ Options are:
 (defvar-local conflict-buttons--overlays nil
   "List of overlays created by conflict-buttons-mode.")
 
+(defvar-local conflict-buttons--timer nil
+  "Timer for delayed refresh of conflict buttons.")
+
 (defvar conflict-buttons-mode)  ;; Defined later by define-minor-mode
 
 (defun conflict-buttons--create-button (label action)
@@ -96,33 +99,52 @@ Options are:
 (defun conflict-buttons--keep-current ()
   "Keep the current branch's version and refresh buttons."
   (interactive)
-  (save-excursion
-    (conflict-buttons--goto-conflict)
-    (smerge-keep-current))
-  (conflict-buttons--refresh))
+  (condition-case err
+      (progn
+        (save-excursion
+          (conflict-buttons--goto-conflict)
+          (smerge-keep-current))
+        (conflict-buttons--refresh))
+    (error (message "Error resolving conflict: %s" (error-message-string err)))))
 
 (defun conflict-buttons--keep-other ()
   "Keep the incoming branch's version and refresh buttons."
   (interactive)
-  (save-excursion
-    (conflict-buttons--goto-conflict)
-    (smerge-keep-lower))
-  (conflict-buttons--refresh))
+  (condition-case err
+      (progn
+        (save-excursion
+          (conflict-buttons--goto-conflict)
+          (smerge-keep-lower))
+        (conflict-buttons--refresh))
+    (error (message "Error resolving conflict: %s" (error-message-string err)))))
 
 (defun conflict-buttons--keep-all ()
   "Keep both versions and refresh buttons."
   (interactive)
-  (save-excursion
-    (conflict-buttons--goto-conflict)
-    (smerge-keep-all))
-  (conflict-buttons--refresh))
+  (condition-case err
+      (progn
+        (save-excursion
+          (conflict-buttons--goto-conflict)
+          (smerge-keep-all))
+        (conflict-buttons--refresh))
+    (error (message "Error resolving conflict: %s" (error-message-string err)))))
 
 (defun conflict-buttons--compare ()
   "Open ediff to compare conflict versions."
   (interactive)
-  (save-excursion
-    (conflict-buttons--goto-conflict)
-    (call-interactively #'smerge-ediff)))
+  (condition-case err
+      (progn
+        (save-excursion
+          (conflict-buttons--goto-conflict)
+          (call-interactively #'smerge-ediff))
+        ;; Refresh after ediff in case the conflict was resolved
+        (run-with-idle-timer 0.5 nil
+                             (let ((buf (current-buffer)))
+                               (lambda ()
+                                 (when (buffer-live-p buf)
+                                   (with-current-buffer buf
+                                     (conflict-buttons--refresh)))))))
+    (error (message "Error comparing conflict: %s" (error-message-string err)))))
 
 (defun conflict-buttons--create-buttons-string ()
   "Create the complete button string with all actions."
@@ -165,7 +187,17 @@ Options are:
   "Hook function to refresh buttons after the buffer is modified."
   (when (and conflict-buttons-mode
              (bound-and-true-p smerge-mode))
-    (run-with-idle-timer 0.1 nil #'conflict-buttons--refresh)))
+    ;; Cancel existing timer to avoid accumulation
+    (when conflict-buttons--timer
+      (cancel-timer conflict-buttons--timer))
+    ;; Create new timer with buffer context
+    (let ((buf (current-buffer)))
+      (setq conflict-buttons--timer
+            (run-with-idle-timer 0.1 nil
+                                 (lambda ()
+                                   (when (buffer-live-p buf)
+                                     (with-current-buffer buf
+                                       (conflict-buttons--refresh)))))))))
 
 ;;;###autoload
 (define-minor-mode conflict-buttons-mode
@@ -182,6 +214,10 @@ accept both, or compare the versions using ediff."
         (conflict-buttons--install)
         (add-hook 'after-change-functions #'conflict-buttons--after-change nil t))
     (conflict-buttons--remove-overlays)
+    ;; Cancel pending timer
+    (when conflict-buttons--timer
+      (cancel-timer conflict-buttons--timer)
+      (setq conflict-buttons--timer nil))
     (remove-hook 'after-change-functions #'conflict-buttons--after-change t)))
 
 ;;;###autoload
@@ -199,7 +235,9 @@ Add this to your init file:
   (add-hook \\='smerge-mode-hook #\\='conflict-buttons-setup)"
   (conflict-buttons-mode 1))
 
-;; Auto-enable with smerge-mode if global mode is active
+;; Note: The hook below is redundant with define-globalized-minor-mode,
+;; but kept for backwards compatibility if users rely on it.
+;; Consider removing in a future version.
 (add-hook 'smerge-mode-hook
           (lambda ()
             (when conflict-buttons-global-mode
