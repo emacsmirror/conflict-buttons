@@ -81,28 +81,48 @@ Options are:
                 'keymap map
                 'help-echo (format "Click to %s" label))))
 
+(defun conflict-buttons--goto-conflict ()
+  "Move point to the nearest conflict marker."
+  (let ((start (point)))
+    ;; Try to find conflict marker backwards first
+    (unless (re-search-backward "^<<<<<<< " nil t)
+      ;; If not found backwards, try forwards
+      (goto-char start)
+      (unless (re-search-forward "^<<<<<<< " nil t)
+        (error "No conflict found")))
+    ;; Position cursor inside the conflict (after the marker)
+    (forward-line 1)))
+
 (defun conflict-buttons--keep-current ()
   "Keep the current branch's version and refresh buttons."
   (interactive)
-  (smerge-keep-current)
+  (save-excursion
+    (conflict-buttons--goto-conflict)
+    (smerge-keep-current))
   (conflict-buttons--refresh))
 
 (defun conflict-buttons--keep-other ()
   "Keep the incoming branch's version and refresh buttons."
   (interactive)
-  (smerge-keep-lower)
+  (save-excursion
+    (conflict-buttons--goto-conflict)
+    (smerge-keep-lower))
   (conflict-buttons--refresh))
 
 (defun conflict-buttons--keep-all ()
   "Keep both versions and refresh buttons."
   (interactive)
-  (smerge-keep-all)
+  (save-excursion
+    (conflict-buttons--goto-conflict)
+    (smerge-keep-all))
   (conflict-buttons--refresh))
 
 (defun conflict-buttons--compare ()
   "Open ediff to compare conflict versions."
   (interactive)
-  (call-interactively #'smerge-ediff))
+  (save-excursion
+    (conflict-buttons--goto-conflict)
+    (call-interactively #'smerge-ediff)))
 
 (defun conflict-buttons--create-buttons-string ()
   "Create the complete button string with all actions."
