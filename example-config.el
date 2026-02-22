@@ -29,9 +29,9 @@
 ;;; Straight.el Setup
 ;;; ============================================================
 
-;; For users of straight.el (update the :repo to match your GitHub username)
+;; For users of straight.el
 (use-package conflict-buttons
-  :straight (:host github :repo "yourusername/conflict-buttons")
+  :straight (:host github :repo "tanrax/conflict-buttons.el")
   :config
   (conflict-buttons-global-mode 1))
 

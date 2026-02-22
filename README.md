@@ -64,7 +64,7 @@ incoming version
 
 ```elisp
 (use-package conflict-buttons
-  :straight (:host github :repo "yourusername/conflict-buttons")
+  :straight (:host github :repo "tanrax/conflict-buttons.el")
   :config
   (conflict-buttons-global-mode 1))
 ```

@@ -1,12 +1,13 @@
 ;;; conflict-buttons.el --- Clickable buttons for smerge-mode conflicts  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2026 Free Software Foundation, Inc.
+;; Copyright (C) 2026 Andros Fenollosa
 
-;; Author: Your Name <your.email@example.com>
+;; Author: Andros Fenollosa <hi@andros.dev>
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "26.1"))
 ;; Keywords: vc, tools, convenience
-;; URL: https://github.com/yourusername/conflict-buttons
+;; URL: https://git.andros.dev/andros/conflict-buttons.el
+;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;;; Commentary:
 
