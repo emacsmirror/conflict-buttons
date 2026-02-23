@@ -11,6 +11,7 @@ tramp
 dist/
 *.tar
 *.tar.gz
+melpazoid/
 
 # OS generated files
 .DS_Store

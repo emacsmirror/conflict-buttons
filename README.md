@@ -72,6 +72,16 @@ Or from a local path:
   (conflict-buttons-global-mode 1))
 ```
 
+### Lazy loading
+
+To defer loading until needed:
+
+```elisp
+(use-package conflict-buttons
+  :defer t
+  :hook (smerge-mode . conflict-buttons-mode))
+```
+
 ## Usage
 
 ### Automatic activation (recommended)
@@ -146,6 +156,45 @@ Customize button faces:
    ((t (:background "yellow" :foreground "black" :weight bold)))))
 ```
 
+### Advanced customization examples
+
+Complete setup with custom styling (One Dark theme colors):
+
+```elisp
+(use-package conflict-buttons
+  :config
+  (conflict-buttons-global-mode 1)
+  (setq conflict-buttons-style 'unicode
+        conflict-buttons-separator " | ")
+  (custom-set-faces
+   '(conflict-buttons-button-face
+     ((t (:foreground "#98C379" :weight bold :underline nil))))
+   '(conflict-buttons-button-hover-face
+     ((t (:background "#61AFEF" :foreground "#282C34" :weight bold))))))
+```
+
+### Terminal Emacs
+
+For terminal Emacs users, buttons won't be clickable but remain visible and can be activated by navigating to them and pressing `RET`. Use ASCII style for better terminal compatibility:
+
+```elisp
+(use-package conflict-buttons
+  :config
+  (conflict-buttons-global-mode 1)
+  (setq conflict-buttons-style 'ascii))
+```
+
+### Magit integration
+
+`conflict-buttons` works automatically with Magit's smerge integration. No additional configuration needed, just enable `conflict-buttons-global-mode`.
+
+Optional: Add a keybinding to toggle conflict-buttons in a buffer:
+
+```elisp
+(with-eval-after-load 'smerge-mode
+  (define-key smerge-mode-map (kbd "C-c ^ b") #'conflict-buttons-mode))
+```
+
 ## Comparison with existing tools
 
 | Feature | conflict-buttons | smerge-mode | ediff | Magit |
@@ -163,7 +212,7 @@ Customize button faces:
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues or pull requests.
+Contributions are welcome! Please see the [contribution guidelines](https://git.andros.dev/andros/contribute) for instructions on how to submit issues or pull requests.
 
 ## License
 

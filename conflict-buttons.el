@@ -63,7 +63,7 @@ Options are:
   :group 'conflict-buttons)
 
 (defvar-local conflict-buttons--overlays nil
-  "List of overlays created by conflict-buttons-mode.")
+  "List of overlays created by `conflict-buttons-mode'.")
 
 (defvar-local conflict-buttons--timer nil
   "Timer for delayed refresh of conflict buttons.")
@@ -234,14 +234,6 @@ accept both, or compare the versions using ediff."
 Add this to your init file:
   (add-hook \\='smerge-mode-hook #\\='conflict-buttons-setup)"
   (conflict-buttons-mode 1))
-
-;; Note: The hook below is redundant with define-globalized-minor-mode,
-;; but kept for backwards compatibility if users rely on it.
-;; Consider removing in a future version.
-(add-hook 'smerge-mode-hook
-          (lambda ()
-            (when conflict-buttons-global-mode
-              (conflict-buttons-mode 1))))
 
 (provide 'conflict-buttons)
 ;;; conflict-buttons.el ends here
