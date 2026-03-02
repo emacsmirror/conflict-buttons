@@ -45,7 +45,7 @@ incoming version
 ### MELPA
 
 ```
-M-x package-install RET org-social RET
+M-x package-install RET conflict-buttons RET
 ```
 
 ### Using `use-package` (Emacs 29+)
