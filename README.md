@@ -42,15 +42,10 @@ incoming version
 
 ## Installation
 
-### Manual installation
+### MELPA
 
-1. Download `conflict-buttons.el`
-2. Place it in your Emacs load path
-3. Add to your init file:
-
-```elisp
-(require 'conflict-buttons)
-(conflict-buttons-global-mode 1)
+```
+M-x package-install RET org-social RET
 ```
 
 ### Using `use-package` (Emacs 29+)
@@ -70,6 +65,17 @@ Or from a local path:
   :load-path "~/path/to/conflict-buttons"
   :config
   (conflict-buttons-global-mode 1))
+```
+
+### Manual installation
+
+1. Download `conflict-buttons.el`
+2. Place it in your Emacs load path
+3. Add to your init file:
+
+```elisp
+(require 'conflict-buttons)
+(conflict-buttons-global-mode 1)
 ```
 
 ### Lazy loading
